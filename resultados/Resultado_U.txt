@@ -1,0 +1,4 @@
+Vocal=U
+Total=56
+Fichero=texto_prueba.txt
+PID=23604

@@ -1,0 +1,4 @@
+Vocal=E
+Total=213
+Fichero=texto_prueba.txt
+PID=27420

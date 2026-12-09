@@ -1,0 +1,2 @@
+[STDERR-1] Aviso 1: parametro opcional no especificado.
+[STDERR-2] Aviso 2: umbral de advertencia superado.

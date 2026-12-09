@@ -1,0 +1,372 @@
+====================================================================
+  GMM-JAVA | RESULTADOS DEL BANCO DE PRUEBAS DE PLANIFICACION (M07)
+====================================================================
+
+--------------------------------------------------------------------
+Prueba 01 - FCFS | Objetivo: Calcular Gantt, esperas y retornos
+Entrada: [P1(llegada=0, rafaga=4, prio=1), P2(llegada=1, rafaga=3, prio=1), P3(llegada=2, rafaga=2, prio=1), P4(llegada=3, rafaga=1, prio=1)]
+
+Algoritmo: FCFS (First-Come, First-Served)
+Cambios de proceso: 3 | Tiempo total simulado: 10
+
+Diagrama de Gantt (linea temporal):
+  [0]--P1--[4]--P2--[7]--P3--[9]--P4--[10]
+
+Detalle de tramos e interrupciones:
+  Tramo        Proceso    Entrada        Salida          
+  [ 0 ->  4]   P1         Inicio         Finalizacion    
+  [ 4 ->  7]   P2         Inicio         Finalizacion    
+  [ 7 ->  9]   P3         Inicio         Finalizacion    
+  [ 9 -> 10]   P4         Inicio         Finalizacion    
+
+Metricas por proceso:
+  ID     Llegada  Rafaga   Prio   1a_Ejec    Fin      T_Retorno  T_Espera   T_Resp    
+  P1     0        4        1      0          4        4          0          0         
+  P2     1        3        1      4          7        6          3          3         
+  P3     2        2        1      7          9        7          5          5         
+  P4     3        1        1      9          10       7          6          6         
+
+Medias:
+  - Tiempo medio de retorno (T_finalizacion - T_llegada)          : 6,00
+  - Tiempo medio de espera (T_retorno - T_rafaga)                  : 3,50
+  - Tiempo medio de primera respuesta (T_1a_ejecucion - T_llegada) : 3,50
+  Nota: El tiempo de retorno mide la duracion total desde la llegada hasta completar el proceso,
+        mientras que el tiempo de primera respuesta mide solo hasta que obtiene CPU por primera vez.
+
+--------------------------------------------------------------------
+Prueba 02 - SJF | Objetivo: Comparar espera media con FCFS
+Entrada: [P1(llegada=0, rafaga=7, prio=1), P2(llegada=2, rafaga=4, prio=1), P3(llegada=4, rafaga=1, prio=1), P4(llegada=5, rafaga=4, prio=1)]
+
+Algoritmo: SJF (Shortest Job First, no expropiativo)
+Cambios de proceso: 3 | Tiempo total simulado: 16
+
+Diagrama de Gantt (linea temporal):
+  [0]--P1--[7]--P3--[8]--P2--[12]--P4--[16]
+
+Detalle de tramos e interrupciones:
+  Tramo        Proceso    Entrada        Salida          
+  [ 0 ->  7]   P1         Inicio         Finalizacion    
+  [ 7 ->  8]   P3         Inicio         Finalizacion    
+  [ 8 -> 12]   P2         Inicio         Finalizacion    
+  [12 -> 16]   P4         Inicio         Finalizacion    
+
+Metricas por proceso:
+  ID     Llegada  Rafaga   Prio   1a_Ejec    Fin      T_Retorno  T_Espera   T_Resp    
+  P1     0        7        1      0          7        7          0          0         
+  P2     2        4        1      8          12       10         6          6         
+  P3     4        1        1      7          8        4          3          3         
+  P4     5        4        1      12         16       11         7          7         
+
+Medias:
+  - Tiempo medio de retorno (T_finalizacion - T_llegada)          : 8,00
+  - Tiempo medio de espera (T_retorno - T_rafaga)                  : 4,00
+  - Tiempo medio de primera respuesta (T_1a_ejecucion - T_llegada) : 4,00
+  Nota: El tiempo de retorno mide la duracion total desde la llegada hasta completar el proceso,
+        mientras que el tiempo de primera respuesta mide solo hasta que obtiene CPU por primera vez.
+
+Comparativa FCFS de referencia para Prueba 02 - SJF:
+Algoritmo: FCFS (First-Come, First-Served)
+Cambios de proceso: 3 | Tiempo total simulado: 16
+
+Diagrama de Gantt (linea temporal):
+  [0]--P1--[7]--P2--[11]--P3--[12]--P4--[16]
+
+Detalle de tramos e interrupciones:
+  Tramo        Proceso    Entrada        Salida          
+  [ 0 ->  7]   P1         Inicio         Finalizacion    
+  [ 7 -> 11]   P2         Inicio         Finalizacion    
+  [11 -> 12]   P3         Inicio         Finalizacion    
+  [12 -> 16]   P4         Inicio         Finalizacion    
+
+Metricas por proceso:
+  ID     Llegada  Rafaga   Prio   1a_Ejec    Fin      T_Retorno  T_Espera   T_Resp    
+  P1     0        7        1      0          7        7          0          0         
+  P2     2        4        1      7          11       9          5          5         
+  P3     4        1        1      11         12       8          7          7         
+  P4     5        4        1      12         16       11         7          7         
+
+Medias:
+  - Tiempo medio de retorno (T_finalizacion - T_llegada)          : 8,75
+  - Tiempo medio de espera (T_retorno - T_rafaga)                  : 4,75
+  - Tiempo medio de primera respuesta (T_1a_ejecucion - T_llegada) : 4,75
+  Nota: El tiempo de retorno mide la duracion total desde la llegada hasta completar el proceso,
+        mientras que el tiempo de primera respuesta mide solo hasta que obtiene CPU por primera vez.
+
+--------------------------------------------------------------------
+Prueba 03 - RR (q=2) | Objetivo: Comprobar los turnos y la espera media
+Entrada: [P1(llegada=0, rafaga=5, prio=1), P2(llegada=1, rafaga=4, prio=1), P3(llegada=2, rafaga=2, prio=1)]
+
+Algoritmo: Round Robin (con quantum configurable) (q = 2)
+Cambios de proceso: 5 | Tiempo total simulado: 11
+
+Diagrama de Gantt (linea temporal):
+  [0]--P1--[2]--P2--[4]--P3--[6]--P1--[8]--P2--[10]--P1--[11]
+
+Detalle de tramos e interrupciones:
+  Tramo        Proceso    Entrada        Salida          
+  [ 0 ->  2]   P1         Inicio         Fin de quantum  
+  [ 2 ->  4]   P2         Inicio         Fin de quantum  
+  [ 4 ->  6]   P3         Inicio         Finalizacion    
+  [ 6 ->  8]   P1         Reanudacion    Fin de quantum  
+  [ 8 -> 10]   P2         Reanudacion    Finalizacion    
+  [10 -> 11]   P1         Reanudacion    Finalizacion    
+
+Metricas por proceso:
+  ID     Llegada  Rafaga   Prio   1a_Ejec    Fin      T_Retorno  T_Espera   T_Resp    
+  P1     0        5        1      0          11       11         6          0         
+  P2     1        4        1      2          10       9          5          1         
+  P3     2        2        1      4          6        4          2          2         
+
+Medias:
+  - Tiempo medio de retorno (T_finalizacion - T_llegada)          : 8,00
+  - Tiempo medio de espera (T_retorno - T_rafaga)                  : 4,33
+  - Tiempo medio de primera respuesta (T_1a_ejecucion - T_llegada) : 1,00
+  Nota: El tiempo de retorno mide la duracion total desde la llegada hasta completar el proceso,
+        mientras que el tiempo de primera respuesta mide solo hasta que obtiene CPU por primera vez.
+
+--------------------------------------------------------------------
+Prueba 04 - Prioridades sin expropiacion | Objetivo: Comprobar el orden de ejecucion (1 = maxima prioridad)
+Entrada: [P1(llegada=0, rafaga=4, prio=3), P2(llegada=1, rafaga=3, prio=1), P3(llegada=2, rafaga=1, prio=4), P4(llegada=3, rafaga=2, prio=2)]
+
+Algoritmo: Prioridades sin expropiacion (1 = maxima)
+Cambios de proceso: 3 | Tiempo total simulado: 10
+
+Diagrama de Gantt (linea temporal):
+  [0]--P1--[4]--P2--[7]--P4--[9]--P3--[10]
+
+Detalle de tramos e interrupciones:
+  Tramo        Proceso    Entrada        Salida          
+  [ 0 ->  4]   P1         Inicio         Finalizacion    
+  [ 4 ->  7]   P2         Inicio         Finalizacion    
+  [ 7 ->  9]   P4         Inicio         Finalizacion    
+  [ 9 -> 10]   P3         Inicio         Finalizacion    
+
+Metricas por proceso:
+  ID     Llegada  Rafaga   Prio   1a_Ejec    Fin      T_Retorno  T_Espera   T_Resp    
+  P1     0        4        3      0          4        4          0          0         
+  P2     1        3        1      4          7        6          3          3         
+  P3     2        1        4      9          10       8          7          7         
+  P4     3        2        2      7          9        6          4          4         
+
+Medias:
+  - Tiempo medio de retorno (T_finalizacion - T_llegada)          : 6,00
+  - Tiempo medio de espera (T_retorno - T_rafaga)                  : 3,50
+  - Tiempo medio de primera respuesta (T_1a_ejecucion - T_llegada) : 3,50
+  Nota: El tiempo de retorno mide la duracion total desde la llegada hasta completar el proceso,
+        mientras que el tiempo de primera respuesta mide solo hasta que obtiene CPU por primera vez.
+
+--------------------------------------------------------------------
+Prueba 05 - Prioridades con expropiacion | Objetivo: Verificar las interrupciones por prioridad
+Entrada: [P1(llegada=0, rafaga=7, prio=3), P2(llegada=2, rafaga=4, prio=1), P3(llegada=4, rafaga=3, prio=2)]
+
+Algoritmo: Prioridades con expropiacion (1 = maxima)
+Cambios de proceso: 3 | Tiempo total simulado: 14
+
+Diagrama de Gantt (linea temporal):
+  [0]--P1--[2]--P2--[6]--P3--[9]--P1--[14]
+
+Detalle de tramos e interrupciones:
+  Tramo        Proceso    Entrada        Salida          
+  [ 0 ->  2]   P1         Inicio         Expropiacion    
+  [ 2 ->  6]   P2         Inicio         Finalizacion    
+  [ 6 ->  9]   P3         Inicio         Finalizacion    
+  [ 9 -> 14]   P1         Reanudacion    Finalizacion    
+
+Metricas por proceso:
+  ID     Llegada  Rafaga   Prio   1a_Ejec    Fin      T_Retorno  T_Espera   T_Resp    
+  P1     0        7        3      0          14       14         7          0         
+  P2     2        4        1      2          6        4          0          0         
+  P3     4        3        2      6          9        5          2          2         
+
+Medias:
+  - Tiempo medio de retorno (T_finalizacion - T_llegada)          : 7,67
+  - Tiempo medio de espera (T_retorno - T_rafaga)                  : 3,00
+  - Tiempo medio de primera respuesta (T_1a_ejecucion - T_llegada) : 0,67
+  Nota: El tiempo de retorno mide la duracion total desde la llegada hasta completar el proceso,
+        mientras que el tiempo de primera respuesta mide solo hasta que obtiene CPU por primera vez.
+
+--------------------------------------------------------------------
+Prueba 06 - RR (q=3) | Objetivo: Calcular Gantt y tiempos de espera
+Entrada: [P1(llegada=0, rafaga=9, prio=1), P2(llegada=1, rafaga=5, prio=1), P3(llegada=2, rafaga=3, prio=1), P4(llegada=3, rafaga=5, prio=1)]
+
+Algoritmo: Round Robin (con quantum configurable) (q = 3)
+Cambios de proceso: 7 | Tiempo total simulado: 22
+
+Diagrama de Gantt (linea temporal):
+  [0]--P1--[3]--P2--[6]--P3--[9]--P4--[12]--P1--[15]--P2--[17]--P4--[19]--P1--[22]
+
+Detalle de tramos e interrupciones:
+  Tramo        Proceso    Entrada        Salida          
+  [ 0 ->  3]   P1         Inicio         Fin de quantum  
+  [ 3 ->  6]   P2         Inicio         Fin de quantum  
+  [ 6 ->  9]   P3         Inicio         Finalizacion    
+  [ 9 -> 12]   P4         Inicio         Fin de quantum  
+  [12 -> 15]   P1         Reanudacion    Fin de quantum  
+  [15 -> 17]   P2         Reanudacion    Finalizacion    
+  [17 -> 19]   P4         Reanudacion    Finalizacion    
+  [19 -> 22]   P1         Reanudacion    Finalizacion    
+
+Metricas por proceso:
+  ID     Llegada  Rafaga   Prio   1a_Ejec    Fin      T_Retorno  T_Espera   T_Resp    
+  P1     0        9        1      0          22       22         13         0         
+  P2     1        5        1      3          17       16         11         2         
+  P3     2        3        1      6          9        7          4          4         
+  P4     3        5        1      9          19       16         11         6         
+
+Medias:
+  - Tiempo medio de retorno (T_finalizacion - T_llegada)          : 15,25
+  - Tiempo medio de espera (T_retorno - T_rafaga)                  : 9,75
+  - Tiempo medio de primera respuesta (T_1a_ejecucion - T_llegada) : 3,00
+  Nota: El tiempo de retorno mide la duracion total desde la llegada hasta completar el proceso,
+        mientras que el tiempo de primera respuesta mide solo hasta que obtiene CPU por primera vez.
+
+--------------------------------------------------------------------
+Prueba 07 - FCFS frente a SJF | Objetivo: Analizar las llegadas tardias comparando FCFS frente a SJF
+Entrada: [P1(llegada=0, rafaga=6, prio=1), P2(llegada=5, rafaga=2, prio=1), P3(llegada=6, rafaga=1, prio=1)]
+
+Algoritmo: SJF (Shortest Job First, no expropiativo)
+Cambios de proceso: 2 | Tiempo total simulado: 9
+
+Diagrama de Gantt (linea temporal):
+  [0]--P1--[6]--P3--[7]--P2--[9]
+
+Detalle de tramos e interrupciones:
+  Tramo        Proceso    Entrada        Salida          
+  [ 0 ->  6]   P1         Inicio         Finalizacion    
+  [ 6 ->  7]   P3         Inicio         Finalizacion    
+  [ 7 ->  9]   P2         Inicio         Finalizacion    
+
+Metricas por proceso:
+  ID     Llegada  Rafaga   Prio   1a_Ejec    Fin      T_Retorno  T_Espera   T_Resp    
+  P1     0        6        1      0          6        6          0          0         
+  P2     5        2        1      7          9        4          2          2         
+  P3     6        1        1      6          7        1          0          0         
+
+Medias:
+  - Tiempo medio de retorno (T_finalizacion - T_llegada)          : 3,67
+  - Tiempo medio de espera (T_retorno - T_rafaga)                  : 0,67
+  - Tiempo medio de primera respuesta (T_1a_ejecucion - T_llegada) : 0,67
+  Nota: El tiempo de retorno mide la duracion total desde la llegada hasta completar el proceso,
+        mientras que el tiempo de primera respuesta mide solo hasta que obtiene CPU por primera vez.
+
+Comparativa FCFS de referencia para Prueba 07 - FCFS frente a SJF:
+Algoritmo: FCFS (First-Come, First-Served)
+Cambios de proceso: 2 | Tiempo total simulado: 9
+
+Diagrama de Gantt (linea temporal):
+  [0]--P1--[6]--P2--[8]--P3--[9]
+
+Detalle de tramos e interrupciones:
+  Tramo        Proceso    Entrada        Salida          
+  [ 0 ->  6]   P1         Inicio         Finalizacion    
+  [ 6 ->  8]   P2         Inicio         Finalizacion    
+  [ 8 ->  9]   P3         Inicio         Finalizacion    
+
+Metricas por proceso:
+  ID     Llegada  Rafaga   Prio   1a_Ejec    Fin      T_Retorno  T_Espera   T_Resp    
+  P1     0        6        1      0          6        6          0          0         
+  P2     5        2        1      6          8        3          1          1         
+  P3     6        1        1      8          9        3          2          2         
+
+Medias:
+  - Tiempo medio de retorno (T_finalizacion - T_llegada)          : 4,00
+  - Tiempo medio de espera (T_retorno - T_rafaga)                  : 1,00
+  - Tiempo medio de primera respuesta (T_1a_ejecucion - T_llegada) : 1,00
+  Nota: El tiempo de retorno mide la duracion total desde la llegada hasta completar el proceso,
+        mientras que el tiempo de primera respuesta mide solo hasta que obtiene CPU por primera vez.
+
+--------------------------------------------------------------------
+Prueba 08 - SRTF | Objetivo: Analizar las interrupciones y el tiempo medio de espera
+Entrada: [P1(llegada=0, rafaga=10, prio=1), P2(llegada=1, rafaga=4, prio=1), P3(llegada=2, rafaga=2, prio=1), P4(llegada=6, rafaga=1, prio=1)]
+
+Algoritmo: SRTF (Shortest Remaining Time First, expropiativo)
+Cambios de proceso: 5 | Tiempo total simulado: 17
+
+Diagrama de Gantt (linea temporal):
+  [0]--P1--[1]--P2--[2]--P3--[4]--P2--[7]--P4--[8]--P1--[17]
+
+Detalle de tramos e interrupciones:
+  Tramo        Proceso    Entrada        Salida          
+  [ 0 ->  1]   P1         Inicio         Expropiacion    
+  [ 1 ->  2]   P2         Inicio         Expropiacion    
+  [ 2 ->  4]   P3         Inicio         Finalizacion    
+  [ 4 ->  7]   P2         Reanudacion    Finalizacion    
+  [ 7 ->  8]   P4         Inicio         Finalizacion    
+  [ 8 -> 17]   P1         Reanudacion    Finalizacion    
+
+Metricas por proceso:
+  ID     Llegada  Rafaga   Prio   1a_Ejec    Fin      T_Retorno  T_Espera   T_Resp    
+  P1     0        10       1      0          17       17         7          0         
+  P2     1        4        1      1          7        6          2          0         
+  P3     2        2        1      2          4        2          0          0         
+  P4     6        1        1      7          8        2          1          1         
+
+Medias:
+  - Tiempo medio de retorno (T_finalizacion - T_llegada)          : 6,75
+  - Tiempo medio de espera (T_retorno - T_rafaga)                  : 2,50
+  - Tiempo medio de primera respuesta (T_1a_ejecucion - T_llegada) : 0,25
+  Nota: El tiempo de retorno mide la duracion total desde la llegada hasta completar el proceso,
+        mientras que el tiempo de primera respuesta mide solo hasta que obtiene CPU por primera vez.
+
+--------------------------------------------------------------------
+Prueba 09 (Propia) - Intervalos de CPU inactiva | Objetivo: Verificar deteccion de periodos IDLE cuando no hay procesos listos
+Entrada: [P1(llegada=0, rafaga=3, prio=2), P2(llegada=6, rafaga=4, prio=1), P3(llegada=12, rafaga=2, prio=3)]
+
+Algoritmo: SRTF (Shortest Remaining Time First, expropiativo)
+Cambios de proceso: 2 | Tiempo total simulado: 14
+
+Diagrama de Gantt (linea temporal):
+  [0]--P1--[3]--IDLE--[6]--P2--[10]--IDLE--[12]--P3--[14]
+
+Detalle de tramos e interrupciones:
+  Tramo        Proceso    Entrada        Salida          
+  [ 0 ->  3]   P1         Inicio         Finalizacion    
+  [ 3 ->  6]   IDLE       CPU inactiva   Fin de inactividad
+  [ 6 -> 10]   P2         Inicio         Finalizacion    
+  [10 -> 12]   IDLE       CPU inactiva   Fin de inactividad
+  [12 -> 14]   P3         Inicio         Finalizacion    
+
+Metricas por proceso:
+  ID     Llegada  Rafaga   Prio   1a_Ejec    Fin      T_Retorno  T_Espera   T_Resp    
+  P1     0        3        2      0          3        3          0          0         
+  P2     6        4        1      6          10       4          0          0         
+  P3     12       2        3      12         14       2          0          0         
+
+Medias:
+  - Tiempo medio de retorno (T_finalizacion - T_llegada)          : 3,00
+  - Tiempo medio de espera (T_retorno - T_rafaga)                  : 0,00
+  - Tiempo medio de primera respuesta (T_1a_ejecucion - T_llegada) : 0,00
+  Nota: El tiempo de retorno mide la duracion total desde la llegada hasta completar el proceso,
+        mientras que el tiempo de primera respuesta mide solo hasta que obtiene CPU por primera vez.
+
+--------------------------------------------------------------------
+Prueba 10 (Propia) - Llegadas simultaneas | Objetivo: Verificar regla de desempate (llegada y luego ID) con multiples procesos en t=0
+Entrada: [P1(llegada=0, rafaga=6, prio=2), P2(llegada=0, rafaga=2, prio=1), P3(llegada=0, rafaga=4, prio=2), P4(llegada=0, rafaga=3, prio=3)]
+
+Algoritmo: Prioridades sin expropiacion (1 = maxima)
+Cambios de proceso: 3 | Tiempo total simulado: 15
+
+Diagrama de Gantt (linea temporal):
+  [0]--P2--[2]--P1--[8]--P3--[12]--P4--[15]
+
+Detalle de tramos e interrupciones:
+  Tramo        Proceso    Entrada        Salida          
+  [ 0 ->  2]   P2         Inicio         Finalizacion    
+  [ 2 ->  8]   P1         Inicio         Finalizacion    
+  [ 8 -> 12]   P3         Inicio         Finalizacion    
+  [12 -> 15]   P4         Inicio         Finalizacion    
+
+Metricas por proceso:
+  ID     Llegada  Rafaga   Prio   1a_Ejec    Fin      T_Retorno  T_Espera   T_Resp    
+  P1     0        6        2      2          8        8          2          2         
+  P2     0        2        1      0          2        2          0          0         
+  P3     0        4        2      8          12       12         8          8         
+  P4     0        3        3      12         15       15         12         12        
+
+Medias:
+  - Tiempo medio de retorno (T_finalizacion - T_llegada)          : 9,25
+  - Tiempo medio de espera (T_retorno - T_rafaga)                  : 5,50
+  - Tiempo medio de primera respuesta (T_1a_ejecucion - T_llegada) : 5,50
+  Nota: El tiempo de retorno mide la duracion total desde la llegada hasta completar el proceso,
+        mientras que el tiempo de primera respuesta mide solo hasta que obtiene CPU por primera vez.
+

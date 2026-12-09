@@ -1,0 +1,3 @@
+[STDOUT-1] Paso 1: inicializacion del proceso auxiliar.
+[STDOUT-2] Paso 2: procesamiento de datos simulado.
+[STDOUT-3] Paso 3: finalizacion de tarea mixta.

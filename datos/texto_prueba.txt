@@ -1,0 +1,13 @@
+GMM-Java: Gestor Multiproceso Multiplataforma
+Proyecto de Programacion de Servicios y Procesos (UD01).
+
+La programacion concurrente y multiproceso permite aprovechar de forma eficiente los recursos de hardware disponibles en sistemas operativos modernos como Windows y Linux. Cada proceso independiente cuenta con su propio espacio de memoria virtual, descriptores de ficheros, variables de entorno y estado de ejecucion gestionado por el planificador del sistema operativo.
+
+En Java, la creacion y gestion de procesos externos se realiza principalmente mediante las clases ProcessBuilder y Process. Un proceso padre puede configurar los argumentos de invocacion de forma segura, definir el directorio de trabajo, inspeccionar o modificar las variables de entorno, redirigir la entrada estandar, la salida estandar y el flujo de errores, e incluso esperar a su finalizacion con un limite temporal controlado.
+
+Sin embargo, lanzar multiples procesos conlleva un coste asociado: la creacion de nuevas instancias de la Maquina Virtual de Java (JVM), la asignacion de memoria y los cambios de contexto del planificador de CPU. Por esta razon, analizar dependencias de datos mediante las condiciones de Bernstein y estudiar algoritmos de planificacion como FCFS, SJF, SRTF, Round Robin y Prioridades resulta fundamental para comprender cuando el paralelismo aporta una mejora real de rendimiento.
+
+Este texto de prueba incluye tambien vocales acentuadas (á, é, í, ó, ú, Á, É, Í, Ó, Ú) y caracteres variados para verificar que la lectura se realiza estrictamente en UTF-8 y que la version basica del contador distingue correctamente las vocales simples de las acentuadas.
+
+Repeticion de parrafo para incrementar el volumen de analisis:
+En un entorno empresarial multiplataforma, el software debe abstraer las diferencias entre comandos de Windows (cmd.exe, dir, ipconfig) y comandos de Linux (ls, ip addr, hostname) manteniendo una arquitectura limpia, modular y tolerante a fallos. La captura ordenada de flujos evita bloqueos por saturacion de buffers y asegura la trazabilidad mediante registros persistentes en disco.

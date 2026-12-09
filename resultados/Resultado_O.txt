@@ -1,0 +1,4 @@
+Vocal=O
+Total=147
+Fichero=texto_prueba.txt
+PID=37756

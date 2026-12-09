@@ -1,0 +1,4 @@
+Vocal=I
+Total=130
+Fichero=texto_prueba.txt
+PID=20652

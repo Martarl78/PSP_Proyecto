@@ -1,0 +1,4 @@
+Vocal=A
+Total=195
+Fichero=texto_prueba.txt
+PID=29400
